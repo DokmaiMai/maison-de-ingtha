@@ -191,10 +191,23 @@
     .qr-box img { max-width: 190px; width: 100%; border-radius: 12px; display: block; margin: 0 auto 10px; }
 
     .promptpay-info {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--text);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+    }
+
+    .qr-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .qr-actions .btn {
+      flex: 1 1 160px;
+      padding: 10px 12px;
+      font-size: 13.5px;
     }
 
     .btn-row { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
@@ -340,7 +353,10 @@
       <div class="qr-box">
         <img id="qrImage" src="https://lh3.googleusercontent.com/d/1sVbQ9aEsbciLZASQvKh22N2DapVShPki" alt="QR Code สำหรับโอนเงิน" />
         <div class="promptpay-info">PromptPay: 0953848049</div>
-        <button type="button" class="btn btn-secondary" onclick="downloadQrImage()">💾 บันทึกรูป QR</button>
+        <div class="qr-actions">
+          <button type="button" class="btn btn-secondary" onclick="copyPromptPay()">📋 คัดลอกพร้อมเพย์</button>
+          <button type="button" class="btn btn-secondary" onclick="downloadQrImage()">💾 บันทึกรูป QR</button>
+        </div>
       </div>
 
       <div class="btn-row">
@@ -516,6 +532,16 @@
     function closeLightbox(e) {
       if (!e || e.target.id === "lightbox" || e.target.classList.contains("lightbox-close")) {
         document.getElementById("lightbox").classList.remove("open");
+      }
+    }
+
+    function copyPromptPay() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(PROMPTPAY_NUMBER)
+          .then(() => setStatusMessage("ok", "คัดลอกพร้อมเพย์ " + PROMPTPAY_NUMBER + " เรียบร้อยแล้วครับ"))
+          .catch(() => setStatusMessage("err", "คัดลอกพร้อมเพย์ไม่สำเร็จ กรุณาคัดลอกเอง: " + PROMPTPAY_NUMBER));
+      } else {
+        setStatusMessage("ok", "PromptPay: " + PROMPTPAY_NUMBER);
       }
     }
 
