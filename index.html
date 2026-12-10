@@ -9,1165 +9,613 @@
       --bg-top: #eef4ff;
       --bg-mid: #f7efff;
       --bg-bot: #fff0f7;
-      --card: rgba(255, 255, 255, 0.88);
+      --card: rgba(255, 255, 255, 0.9);
       --card-border: #e5d8f8;
       --input-bg: #faf7ff;
       --input-border: #d9c8f5;
       --text: #3a2e54;
       --muted: #7c6f98;
-      --pink: #ec6ba6;
-      --purple: #8b6fe8;
-      --blue: #5a9cf8;
-      --btn-soft: #f4ecff;
-      --btn-hover: #eadbff;
+      --accent: #8b5cf6;
+      --accent-dark: #6d3df2;
+      --accent-soft: #f3ebff;
+      --pink-soft: #ffe8f3;
+      --pink-text: #b83b74;
     }
 
-    * {
-      box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 20px 14px 52px;
-      min-height: 100vh;
+      padding: 20px 14px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+      color: var(--text);
       background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
-      color: var(--text);
-      display: flex;
-      justify-content: center;
+      min-height: 100vh;
     }
 
-    .container {
-      width: 100%;
-      max-width: 440px;
-    }
+    .container { max-width: 560px; margin: 0 auto; }
 
-    .header {
-      text-align: center;
-      margin-bottom: 18px;
-      padding: 18px 16px;
-      border-radius: 22px;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid var(--card-border);
-      box-shadow: 0 10px 26px rgba(139, 111, 232, 0.1);
-    }
-
-    .brand {
-      margin: 0 0 6px;
-      font-size: 30px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    .promo-banner {
-      margin-top: 10px;
-      display: inline-block;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(90, 156, 248, 0.14), rgba(236, 107, 166, 0.16));
-      border: 1px solid #e5c6eb;
-      color: #822b5b;
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-
-    .status-msg {
-      text-align: center;
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    .section-title {
-      font-size: 17px;
-      font-weight: 700;
-      margin: 20px 0 10px;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .item-card {
+    .card {
       background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 18px;
-      padding: 12px;
+      border: 1.5px solid var(--card-border);
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 28px rgba(124, 111, 152, 0.1);
+    }
+
+    .hero { text-align: center; padding: 24px 18px; }
+    .hero h1 { margin: 0 0 8px; font-size: 30px; color: #8c3be8; }
+    .hero p { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+
+    .promo-pill {
+      display: inline-block;
+      background: var(--pink-soft);
+      color: var(--pink-text);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid #f9c8df;
+    }
+
+    .sync-status {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: -4px 0 14px;
+      min-height: 18px;
+    }
+
+    .section-title { margin: 0 0 12px; font-size: 17px; font-weight: 700; }
+
+    .item-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 12px;
-      box-shadow: 0 6px 18px rgba(145, 120, 215, 0.08);
+      padding: 12px;
+      border: 1.5px solid #efe7fc;
+      border-radius: 16px;
+      background: #ffffff;
+      margin-bottom: 10px;
     }
 
-    .item-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
+    .item-row:last-child { margin-bottom: 0; }
 
-    .img-wrap {
+    .thumb-wrap {
       position: relative;
       width: 68px;
       height: 68px;
+      border-radius: 14px;
+      overflow: hidden;
       flex-shrink: 0;
-      cursor: zoom-in;
+      border: 1px solid #e6daf9;
+      background: #f3ebff;
+      cursor: pointer;
     }
 
-    .item-img {
-      width: 68px;
-      height: 68px;
-      border-radius: 12px;
-      object-fit: cover;
-      background: #f2ebff;
-      border: 1px solid #e6dafc;
-      display: block;
-      transition: transform 0.15s ease;
-    }
-
-    .img-wrap:hover .item-img {
-      transform: scale(1.03);
-    }
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .zoom-badge {
       position: absolute;
       right: 4px;
       bottom: 4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
       background: rgba(58, 46, 84, 0.72);
-      color: #ffffff;
+      color: #fff;
       font-size: 10px;
-      line-height: 1;
-      padding: 3px 5px;
-      border-radius: 6px;
-      pointer-events: none;
-    }
-
-    .item-info {
-      min-width: 0;
-    }
-
-    .item-name {
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.3;
-      margin-bottom: 4px;
-      word-break: break-word;
-    }
-
-    .item-price {
-      color: var(--pink);
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-
-    .item-stock {
-      color: var(--muted);
-      font-size: 12.5px;
-    }
-
-    .qty-box {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
+      justify-content: center;
     }
+
+    .item-info { flex: 1; min-width: 0; }
+    .item-name { font-weight: 700; font-size: 15px; margin-bottom: 2px; }
+    .item-price { font-weight: 700; font-size: 14px; color: #8b3dff; }
+    .item-stock { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
 
     .qty-btn {
       width: 34px;
       height: 34px;
-      border-radius: 50%;
-      border: 1px solid #d5c2f7;
-      background: var(--btn-soft);
-      color: var(--purple);
+      border-radius: 999px;
+      border: 1.5px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--accent-dark);
       font-size: 18px;
       font-weight: 700;
-      line-height: 1;
       cursor: pointer;
     }
 
-    .qty-btn:hover:not(:disabled) {
-      background: var(--btn-hover);
-    }
+    .qty-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .qty-value { min-width: 22px; text-align: center; font-weight: 700; font-size: 15px; }
 
-    .qty-btn:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
+    .field-group { margin-bottom: 12px; }
+    .field-group label { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 6px; }
 
-    .qty-val {
-      min-width: 18px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 15px;
-    }
-
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 18px;
-      padding: 14px;
-      margin-bottom: 14px;
-      box-shadow: 0 6px 18px rgba(145, 120, 215, 0.08);
-    }
-
-    .promo-panel {
-      background: linear-gradient(135deg, rgba(238, 244, 255, 0.96), rgba(255, 240, 247, 0.96));
-      border: 1.5px solid #e1bdf0;
-      border-radius: 18px;
-      padding: 14px;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 20px rgba(214, 102, 162, 0.12);
-    }
-
-    .promo-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: #822b5b;
-      margin-bottom: 8px;
-    }
-
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 14.5px;
-      cursor: pointer;
-    }
-
-    .check-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--pink);
-      cursor: pointer;
-    }
-
-    .field {
-      margin-top: 12px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 13.5px;
-      color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    .field input,
-    .field textarea,
-    .field select {
+    .field-input, .field-textarea, .field-select {
       width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--input-border);
       background: var(--input-bg);
-      border: 1px solid var(--input-border);
-      border-radius: 12px;
-      padding: 10px 12px;
       color: var(--text);
-      font-size: 14.5px;
-      outline: none;
-    }
-
-    .field input:focus,
-    .field textarea:focus,
-    .field select:focus {
-      border-color: var(--purple);
-      box-shadow: 0 0 0 3px rgba(139, 111, 232, 0.14);
-    }
-
-    .field textarea {
-      min-height: 76px;
-      resize: vertical;
-    }
-
-    .free-card-preview {
-      margin-top: 10px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 10px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid #e6d5f8;
-    }
-
-    .free-card-preview img {
-      width: 48px;
-      height: 48px;
-      border-radius: 8px;
-      object-fit: cover;
-      background: #f2ebff;
-      cursor: zoom-in;
-    }
-
-    .summary-items {
-      white-space: pre-line;
-      color: var(--text);
+      font-family: inherit;
       font-size: 14px;
-      line-height: 1.55;
-      padding-bottom: 12px;
-      border-bottom: 1px solid #eadff9;
-      margin-bottom: 12px;
     }
 
-    .total-row {
+    .field-textarea { min-height: 76px; resize: vertical; }
+
+    .pickup-box {
+      margin-top: 8px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #fcfaff;
+      border: 1.5px dashed #c8b2f8;
+    }
+
+    .summary-box {
+      background: #faf6ff;
+      border: 1.5px solid #e6daf9;
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 12px;
+      font-size: 13.5px;
+    }
+
+    .summary-line { display: flex; justify-content: space-between; margin-bottom: 6px; color: var(--muted); }
+    .summary-total {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .total-price {
-      color: var(--pink);
-      font-size: 19px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #d6c5f5;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--accent-dark);
     }
 
     .qr-box {
-      background: #ffffff;
-      color: #2d2342;
-      border: 1px solid #e6dafc;
-      border-radius: 14px;
+      text-align: center;
+      margin-top: 14px;
       padding: 14px;
-      text-align: center;
-      margin-bottom: 12px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid #eadffb;
     }
 
-    .qr-banner {
-      background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink));
-      color: #ffffff;
-      font-weight: 700;
-      padding: 8px;
-      border-radius: 10px;
-      margin-bottom: 12px;
-      font-size: 13.5px;
-      letter-spacing: 0.3px;
-    }
+    .qr-box img { max-width: 190px; width: 100%; border-radius: 12px; display: block; margin: 0 auto 10px; }
 
-    .qr-image {
-      width: 100%;
-      max-width: 240px;
-      border-radius: 12px;
-      border: 1px solid #ece2fc;
-      display: block;
-      margin: 0 auto 8px;
-      cursor: zoom-in;
-    }
-
-    .qr-caption {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .qr-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .qr-actions .btn {
-      margin-top: 0;
-      padding: 10px 8px;
-      font-size: 13px;
-    }
-
-    .bank-info {
-      text-align: center;
-      font-size: 14px;
-      line-height: 1.65;
-      margin-bottom: 10px;
-    }
-
-    .reminder-box {
-      margin-top: 12px;
-      padding: 11px 12px;
-      border-radius: 14px;
-      background: linear-gradient(90deg, rgba(90, 156, 248, 0.14), rgba(139, 111, 232, 0.14), rgba(236, 107, 166, 0.16));
-      border: 1px solid #e4c7eb;
-      color: #7d2958;
-      font-size: 13.5px;
-      font-weight: 700;
-      text-align: center;
-      line-height: 1.5;
-    }
+    .btn-row { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
 
     .btn {
       width: 100%;
+      padding: 13px 16px;
       border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 14.5px;
+      border: none;
+      font-family: inherit;
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      border: 1px solid #d7c3f7;
-      background: var(--btn-soft);
-      color: var(--text);
-      margin-top: 10px;
-      transition: transform 0.12s ease, background 0.15s ease;
-      display: block;
-      text-align: center;
-      text-decoration: none;
     }
 
-    .btn:hover:not(:disabled) {
-      background: var(--btn-hover);
-      transform: translateY(-1px);
-    }
+    .btn-secondary { background: var(--accent-soft); color: var(--accent-dark); border: 1.5px solid #d5c2fa; }
+    .btn-primary { background: linear-gradient(135deg, #9b6dff 0%, #7c3aed 100%); color: #ffffff; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .btn-primary {
-      background: linear-gradient(90deg, var(--purple), var(--pink));
-      border: none;
-      color: #ffffff;
-      box-shadow: 0 8px 20px rgba(214, 102, 162, 0.25);
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: linear-gradient(90deg, #7c5fd9, #de5996);
-    }
-
-    .btn-call {
-      background: linear-gradient(90deg, #e8f3ff, #f6ebff);
-      border: 1px solid #c9d7fc;
-      color: #464082;
-    }
-
-    .btn-call:hover:not(:disabled) {
-      background: linear-gradient(90deg, #dcebff, #eedcff);
-    }
-
-    .hint {
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.55;
-      margin-top: 10px;
-      margin-bottom: 0;
-    }
+    .status-msg { margin-top: 12px; padding: 11px 13px; border-radius: 12px; font-size: 13.5px; display: none; }
+    .status-msg.ok { display: block; background: #e9fbf2; color: #166534; border: 1px solid #bbf7d0; }
+    .status-msg.err { display: block; background: #fff1f2; color: #9f1239; border: 1px solid #fecdd3; }
 
     .lightbox {
       position: fixed;
       inset: 0;
-      z-index: 9999;
-      background: rgba(24, 18, 38, 0.88);
-      backdrop-filter: blur(4px);
+      background: rgba(24, 18, 38, 0.85);
       display: none;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
+      flex-direction: column;
       padding: 20px;
+      z-index: 999;
     }
 
-    .lightbox.open {
-      display: flex;
-    }
-
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 75vh; border-radius: 16px; background: #fff; }
+    .lightbox-caption { color: #fff; font-weight: 700; margin-top: 12px; }
+    .lightbox-hint { color: #ddd6fe; font-size: 12.5px; margin-top: 4px; }
     .lightbox-close {
       position: absolute;
       top: 16px;
-      right: 16px;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-      font-size: 20px;
-      font-weight: 700;
+      right: 18px;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 22px;
       cursor: pointer;
-    }
-
-    .lightbox-img {
-      max-width: 94vw;
-      max-height: 76vh;
-      border-radius: 16px;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
-      background: #ffffff;
-      object-fit: contain;
-    }
-
-    .lightbox-caption {
-      margin-top: 12px;
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 700;
-      text-align: center;
-      max-width: 90vw;
-    }
-
-    .lightbox-hint {
-      margin-top: 6px;
-      color: #d6c9ef;
-      font-size: 12.5px;
-      text-align: center;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="header">
-      <h1 class="brand">Maison de Ingtha</h1>
-      <p class="subtitle">เลือกดอกไม้ที่ชอบ เพิ่มการ์ดหรือรูปโพลารอยด์ แล้วโอนเงินได้เลย (แตะที่รูปสินค้าเพื่อดูเต็มจอ)</p>
-      <div class="promo-banner">🎁 ซื้อเกิน 200 บาท แถมการ์ดฟรี 1 ใบ (เลือกแบบได้!)</div>
+    <div class="card hero">
+      <h1>Maison de Ingtha</h1>
+      <p>เลือกดอกไม้ที่ชอบ เพิ่มการ์ด โพลารอยด์ หรือถุงใส่ดอกไม้ แล้วโอนเงินได้เลย (แตะที่รูปสินค้าเพื่อดูเต็มจอ)</p>
+      <div class="promo-pill">🎁 ซื้อเกิน 200 บาท แถมการ์ดฟรี 1 ใบ (เลือกแบบได้!)</div>
     </div>
 
-    <div id="syncStatus" class="status-msg">กำลังซิงค์สต็อกกับ Google Sheets...</div>
+    <div id="syncStatus" class="sync-status">กำลังซิงค์สต็อกล่าสุดจาก Google Sheets...</div>
 
-    <div class="section-title">🌷 เลือกดอกไม้</div>
-    <div id="flowersList"></div>
+    <div class="card">
+      <h2 class="section-title">🌷 เลือกดอกไม้</h2>
+      <div id="bouquetList"></div>
+    </div>
 
-    <div class="section-title">💌 เลือกการ์ด (แผ่นละ 5 บาท)</div>
-    <div id="cardsList"></div>
+    <div class="card">
+      <h2 class="section-title">💌 เลือกการ์ด (แผ่นละ 5 บาท)</h2>
+      <div id="cardList"></div>
+    </div>
 
-    <div class="section-title">📸 โพลารอยด์ &amp; ถุงใส่ดอกไม้</div>
-    <div id="extrasList"></div>
+    <div class="card">
+      <h2 class="section-title">📸 เลือกโพลารอยด์</h2>
+      <div id="polaroidList"></div>
+    </div>
 
-    <div id="freeCardBox" class="promo-panel" style="display:none;">
-      <div class="promo-title">🎁 ยินดีด้วย! ยอดซื้อเกิน 200 บาท เลือกการ์ดแถมฟรี 1 ใบ</div>
-      <div class="field" style="margin-top:6px;">
-        <label for="freeCardSelect">เลือกแบบการ์ดที่ต้องการรับฟรี</label>
-        <select id="freeCardSelect" onchange="handleFreeCardChange()"></select>
+    <div class="card">
+      <h2 class="section-title">🛍️ เลือกถุงใส่ดอกไม้</h2>
+      <div id="bagList"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">📝 ข้อมูลผู้สั่งและการรับสินค้า</h2>
+
+      <div class="field-group">
+        <label for="customerName">ชื่อผู้สั่ง</label>
+        <input id="customerName" class="field-input" type="text" placeholder="เช่น คุณอิง" />
       </div>
-      <div id="freeCardPreview" class="free-card-preview" style="display:none;">
-        <img id="freeCardPreviewImg" src="" alt="การ์ดแถมฟรี" onclick="openLightbox(this.src, document.getElementById('freeCardPreviewName').textContent)" />
-        <div>
-          <div id="freeCardPreviewName" style="font-size:13.5px;font-weight:700;"></div>
-          <div style="font-size:12px;color:var(--pink);font-weight:700;">แถมฟรี 1 แผ่น (0 บาท)</div>
+
+      <div class="field-group">
+        <label for="customerIg">ชื่อ IG</label>
+        <input id="customerIg" class="field-input" type="text" placeholder="เช่น @username" />
+      </div>
+
+      <div class="field-group">
+        <label for="customerPhone">เบอร์โทรศัพท์</label>
+        <input id="customerPhone" class="field-input" type="tel" placeholder="เช่น 08x-xxx-xxxx" />
+      </div>
+
+      <div class="field-group">
+        <label for="deliveryType">วิธีรับสินค้า</label>
+        <select id="deliveryType" class="field-select" onchange="togglePickupSelect(); renderSummary();">
+          <option value="pickup">นัดรับฟรี</option>
+          <option value="shipping">จัดส่งพัสดุ (ค่าส่ง 49 บาท)</option>
+          <option value="messenger">ส่งแมส (คิดตามระยะทาง)</option>
+        </select>
+
+        <div id="pickupSelectBox" class="pickup-box">
+          <label for="pickupPlace">เลือกสถานที่นัดรับ</label>
+          <select id="pickupPlace" class="field-select" onchange="renderSummary()">
+            <optgroup label="นัดรับตามวันที่กำหนด">
+              <option value="ม.หอการค้าไทย วันที่ 18 ธันวาคม">ม.หอการค้าไทย วันที่ 18 ธันวาคม</option>
+              <option value="ม.หอการค้าไทย วันที่ 19 ธันวาคม">ม.หอการค้าไทย วันที่ 19 ธันวาคม</option>
+              <option value="ม.หอการค้าไทย วันที่ 26 ธันวาคม">ม.หอการค้าไทย วันที่ 26 ธันวาคม</option>
+              <option value="เกษมบัณฑิต ร่มเกล้า 24 มกราคม">เกษมบัณฑิต ร่มเกล้า 24 มกราคม</option>
+            </optgroup>
+            <optgroup label="นัดรับได้ทุกวัน">
+              <option value="เคหะร่มเกล้า (นัดรับได้ทุกวัน)">เคหะร่มเกล้า</option>
+              <option value="รามคำแหง (นัดรับได้ทุกวัน)">รามคำแหง</option>
+              <option value="ตัดใหม่ (นัดรับได้ทุกวัน)">ตัดใหม่</option>
+              <option value="พาซิโอ้ทาวน์ (นัดรับได้ทุกวัน)">พาซิโอ้ทาวน์</option>
+              <option value="เนอวาน่า กรุงเทพกรีฑา (นัดรับได้ทุกวัน)">เนอวาน่า กรุงเทพกรีฑา</option>
+            </optgroup>
+          </select>
         </div>
       </div>
-    </div>
 
-    <div class="section-title">💎 ตัวอักษรเพชร</div>
-    <div class="panel">
-      <label class="check-row">
-        <input type="checkbox" id="useDiamond" onchange="toggleDiamondBox()" />
-        <span>ติดตัวอักษรเพชร (เลือก 1 ตัว A–Z) (ฟรี)</span>
-      </label>
-      <div id="diamondInputWrap" class="field" style="display:none;">
-        <label for="diamondLetter">พิมพ์ตัวอักษร A–Z</label>
-        <input type="text" id="diamondLetter" maxlength="1" placeholder="เช่น A" oninput="handleDiamondInput(this)" />
+      <div class="field-group">
+        <label for="customerAddress">ที่อยู่จัดส่ง (กรณีจัดส่งพัสดุ / ส่งแมส)</label>
+        <input id="customerAddress" class="field-input" type="text" placeholder="ระบุที่อยู่จัดส่ง (ถ้าเลือกนัดรับเว้นว่างได้)" />
       </div>
-    </div>
 
-    <div class="section-title">📦 ข้อมูลผู้สั่ง</div>
-    <div class="panel">
-      <div class="field" style="margin-top:0;">
-        <label for="custName">ชื่อ</label>
-        <input type="text" id="custName" placeholder="กรอกชื่อผู้สั่ง" oninput="updateSummaryBox()" />
+      <div class="field-group">
+        <label for="customerNote">ข้อความเขียนการ์ด / หมายเหตุเพิ่มเติม</label>
+        <textarea id="customerNote" class="field-textarea" placeholder="พิมพ์ข้อความบนการ์ด หรือหมายเหตุเพิ่มเติม"></textarea>
       </div>
-      <div class="field">
-        <label for="custPhone">เบอร์โทร</label>
-        <input type="tel" id="custPhone" placeholder="08x-xxx-xxxx" oninput="updateSummaryBox()" />
-      </div>
-      <div class="field">
-        <label for="custIg">Instagram (ไอจี)</label>
-        <input type="text" id="custIg" placeholder="@username" oninput="updateSummaryBox()" />
-      </div>
-      <div class="field">
-        <label for="custAddress">ที่อยู่จัดส่ง / วันเวลารับ</label>
-        <textarea id="custAddress" placeholder="ระบุที่อยู่จัดส่ง หรือวันเวลานัดรับ" oninput="updateSummaryBox()"></textarea>
-      </div>
-      <div class="field">
-        <label for="cardNote">หมายเหตุเพิ่มเติม</label>
-        <input type="text" id="cardNote" placeholder="ข้อความที่อยากให้เขียนบนการ์ดหรือหมายเหตุเพิ่มเติม (ถ้ามี)" oninput="updateSummaryBox()" />
-      </div>
-    </div>
 
-    <div class="section-title">🧾 สรุปรายการ</div>
-    <div class="panel">
-      <div id="orderSummaryText" class="summary-items">ยังไม่ได้เลือกสินค้า</div>
-      <div class="total-row">
-        <span>ยอดที่ต้องโอน</span>
-        <span id="totalAmountText" class="total-price">0 บาท</span>
-      </div>
-    </div>
+      <div id="orderSummaryBox" class="summary-box"></div>
 
-    <div class="section-title">💸 โอนเงิน</div>
-    <div class="panel">
       <div class="qr-box">
-        <div class="qr-banner">THAI QR PAYMENT · PromptPay</div>
-        <img
-          id="qrPaymentImg"
-          src="https://lh3.googleusercontent.com/d/1sVbQ9aEsbciLZASQvKh22N2DapVShPki"
-          alt="QR รับเงิน Maison de Ingtha"
-          class="qr-image"
-          referrerpolicy="no-referrer"
-          onclick="openLightbox(this.src, 'QR รับเงิน Maison de Ingtha (กดค้างที่รูปเพื่อบันทึกภาพ)')"
-        />
-        <div class="qr-caption">แตะที่รูป QR เพื่อขยายเต็มจอ หรือกดปุ่มด้านล่างเพื่อบันทึกไปสแกนจ่าย</div>
-        <div class="qr-actions">
-          <button type="button" class="btn" onclick="openQrFullscreen()">🔍 ดูรูป QR เต็มจอ</button>
-          <button type="button" class="btn" onclick="saveQrImage()">💾 บันทึกรูป QR</button>
-        </div>
+        <img id="qrImage" src="https://lh3.googleusercontent.com/d/1sVbQ9aEsbciLZASQvKh22N2DapVsHPki" alt="QR Code สำหรับโอนเงิน" />
+        <button type="button" class="btn btn-secondary" onclick="downloadQrImage()">💾 บันทึกรูป QR</button>
       </div>
 
-      <div class="bank-info">
-        <div>ธนาคาร: ไทยพาณิชย์ (SCB)</div>
-        <div>เลขบัญชี: <strong>429-0-58118-7</strong></div>
-        <div>ชื่อบัญชี: นางสาวฐานิดา ไชยบัณฑิตย์</div>
+      <div class="btn-row">
+        <button id="submitOrderBtn" type="button" class="btn btn-primary" onclick="submitAndSendInstagram()">
+          กด Copy Order และ ส่งทาง Instagram
+        </button>
       </div>
 
-      <button type="button" class="btn" onclick="copyAccountNumber()">คัดลอกเลขบัญชี</button>
-
-      <div class="field">
-        <label for="slipFile">แนบสลิปการโอนเงิน</label>
-        <input type="file" id="slipFile" accept="image/*" />
-      </div>
-
-      <div class="reminder-box">
-        อย่าลืม คัดลอกและส่งคำสั่งซื้อใน IG เพื่อยืนยันOrderด้วยนะค๊าา
-      </div>
-
-      <button type="button" id="submitBtn" class="btn btn-primary" onclick="submitAndSendInstagram()">
-        กด Copy Order และ ส่งทาง Instagram
-      </button>
-
-      <a id="igDirectLink" href="https://www.instagram.com/imingthaj/" target="_blank" rel="noopener noreferrer" class="btn">
-        เปิดหน้า Instagram (@imingthaj)
-      </a>
-
-      <a href="tel:0953848049" class="btn btn-call">
-        📞 Call 0953848049
-      </a>
-
-      <p class="hint">
-        โอนตามยอดรวม แล้วกดส่งออเดอร์ ระบบจะตัดสต็อกและคัดลอกสรุปรายการให้ จากนั้นกดปุ่มเปิดหน้า Instagram (@imingthaj) เพื่อวางข้อความพร้อมแนบรูปโพลารอยด์และสลิป หรือโทร Call 0953848049 ได้เลยครับ
-      </p>
+      <div id="statusMsg" class="status-msg"></div>
     </div>
   </div>
 
-  <div id="imageLightbox" class="lightbox" onclick="closeLightbox(event)">
-    <button type="button" class="lightbox-close" onclick="closeLightbox()">✕</button>
-    <img id="lightboxImg" class="lightbox-img" src="" alt="รูปภาพขยาย" />
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <button type="button" class="lightbox-close" onclick="closeLightbox(event)">×</button>
+    <img id="lightboxImg" src="" alt="รูปภาพขยาย" />
     <div id="lightboxCaption" class="lightbox-caption"></div>
-    <div class="lightbox-hint">กดค้างที่รูปเพื่อบันทึกภาพ หรือแตะพื้นที่ว่างเพื่อปิด</div>
+    <div class="lightbox-hint">แตะพื้นที่ว่างเพื่อปิด</div>
   </div>
 
   <script>
-    // ใส่ลิงก์ Google Apps Script Web App (/exec) ของคุณตรงนี้ครับ
-    const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyr6areB4aGxIokEQI66NtPHIOnc2Wd_kygdkQx_GvfmRzXPAelsoD1KznKEQbYPS18Aw/exec";
-
+    const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxhrMmIsmsmk64mHOZXwKktpJ21Ft9d8qYv6ipY3ssx7rBY03oNZesuc7T7z2CVgDmB3g/exec";
     const SHOP_IG_URL = "https://www.instagram.com/imingthaj/";
-    const QR_DIRECT_IMG_URL = "https://lh3.googleusercontent.com/d/1sVbQ9aEsbciLZASQvKh22N2DapVShPki";
+    const QR_DIRECT_IMG_URL = "https://lh3.googleusercontent.com/d/1sVbQ9aEsbciLZASQvKh22N2DapVsHPki";
 
-    const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><rect width="120" height="120" fill="#f3ebff"/><text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="#7c6f98" font-size="13" font-family="sans-serif">Maison</text></svg>'
-    );
+    const FALLBACK_IMG =
+      "data:image/svg+xml;charset=UTF-8," +
+      encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><rect width="120" height="120" fill="#f3ebff"/><text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="#7c6f98" font-size="13" font-family="sans-serif">Maison</text></svg>'
+      );
 
-    let products = [
-      { id: "flower-01", category: "flowers", name: "เจริญวัย", price: 159, stock: 2, unit: "ช่อ", image: "" },
-      { id: "card-01", category: "cards", name: "Congratulations ทุ่งดอกไม้", price: 5, stock: 11, unit: "แผ่น", image: "" },
-      { id: "card-02", category: "cards", name: "Congratulations ช่อทิวลิป", price: 5, stock: 11, unit: "แผ่น", image: "" },
-      { id: "card-03", category: "cards", name: "Merry Christmas & Happy New Year", price: 5, stock: 12, unit: "แผ่น", image: "" },
-      { id: "card-04", category: "cards", name: "Merry Christmas สีแดง", price: 5, stock: 11, unit: "แผ่น", image: "" },
-      { id: "polaroid-01", category: "polaroid", name: "รูปโพลารอยด์", price: 50, stock: 7, unit: "ใบ", image: "" },
-      { id: "bag-01", category: "bags", name: "ถุงใส่ดอกไม้", price: 39, stock: 3, unit: "ใบ", image: "" }
-    ];
+    let products = [];
+    const quantities = {};
 
-    let cart = {};
-    let selectedFreeCardId = "";
-    let isSubmitting = false;
-
-    function hasValidWebAppUrl() {
-      return /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec/.test(String(APPS_SCRIPT_WEB_APP_URL || "").trim());
-    }
-
-    function resolveImageUrl(rawUrl) {
-      const url = String(rawUrl || "").trim();
+    function normalizeDriveImageUrl(url) {
       if (!url) return FALLBACK_IMG;
+      const clean = String(url).trim().replace(/drive\.qooqle\.com/gi, "drive.google.com");
+      const fileMatch = clean.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (fileMatch && fileMatch[1]) return "https://lh3.googleusercontent.com/d/" + fileMatch[1];
+      const idMatch = clean.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (idMatch && idMatch[1]) return "https://lh3.googleusercontent.com/d/" + idMatch[1];
+      return clean;
+    }
 
-      const driveFileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-      if (driveFileMatch && driveFileMatch[1]) {
-        return "https://lh3.googleusercontent.com/d/" + driveFileMatch[1];
+    function togglePickupSelect() {
+      const type = document.getElementById("deliveryType").value;
+      document.getElementById("pickupSelectBox").style.display = type === "pickup" ? "block" : "none";
+    }
+
+    function getDeliveryInfo() {
+      const type = document.getElementById("deliveryType").value;
+      if (type === "shipping") {
+        return { fee: 49, label: "จัดส่งพัสดุ (ค่าส่ง 49 บาท)", shortFee: "49 บาท" };
       }
-
-      const driveIdMatch = url.match(/drive\.google\.com\/(?:open|uc)\?.*?id=([a-zA-Z0-9_-]+)/);
-      if (driveIdMatch && driveIdMatch[1]) {
-        return "https://lh3.googleusercontent.com/d/" + driveIdMatch[1];
+      if (type === "messenger") {
+        return { fee: 0, label: "ส่งแมส (คิดตามระยะทาง)", shortFee: "คิดตามระยะทาง" };
       }
-
-      return url;
+      const place = document.getElementById("pickupPlace").value;
+      return { fee: 0, label: "นัดรับฟรี — " + place, shortFee: "ฟรี" };
     }
 
-    function escapeHtmlAttr(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
+    function changeQty(id, delta) {
+      const item = products.find((p) => String(p.id) === String(id));
+      if (!item) return;
+      const current = quantities[item.id] || 0;
+      quantities[item.id] = Math.max(0, Math.min(Number(item.stock || 0), current + delta));
+      renderAll();
     }
 
-    function openLightbox(imgSrc, caption) {
-      const box = document.getElementById("imageLightbox");
-      const img = document.getElementById("lightboxImg");
-      const cap = document.getElementById("lightboxCaption");
-      img.src = imgSrc || FALLBACK_IMG;
-      cap.textContent = caption || "";
-      box.classList.add("open");
-    }
-
-    function closeLightbox(event) {
-      if (event && event.target && event.target.id === "lightboxImg") return;
-      document.getElementById("imageLightbox").classList.remove("open");
-    }
-
-    function openQrFullscreen() {
-      const qrImg = document.getElementById("qrPaymentImg");
-      openLightbox(qrImg ? qrImg.src : QR_DIRECT_IMG_URL, "QR รับเงิน Maison de Ingtha (กดค้างที่รูปเพื่อบันทึกภาพ)");
-    }
-
-    async function saveQrImage() {
-      const qrImg = document.getElementById("qrPaymentImg");
-      const targetUrl = (qrImg && qrImg.src) ? qrImg.src : QR_DIRECT_IMG_URL;
-
-      try {
-        const resp = await fetch(targetUrl, { mode: "cors" });
-        if (!resp.ok) throw new Error("fetch failed");
-        const blob = await resp.blob();
-        const blobUrl = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = blobUrl;
-        a.download = "QR-Maison-de-Ingtha.png";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
-      } catch {
-        openQrFullscreen();
-      }
-    }
-
-    function getUnitLabel(prod) {
-      if (prod.unit) return prod.unit;
-      if (prod.category === "flowers") return "ช่อ";
-      if (prod.category === "cards") return "แผ่น";
-      return "ชิ้น";
-    }
-
-    function getCartSubtotal() {
-      return products.reduce((sum, p) => sum + ((cart[p.id] || 0) * (Number(p.price) || 0)), 0);
-    }
-
-    function getAvailableFreeCards() {
-      return products.filter(p => {
-        if (p.category !== "cards") return false;
-        const paidQty = cart[p.id] || 0;
-        return (Number(p.stock) - paidQty) >= 1;
-      });
-    }
-
-    function syncFreeCardPromotion() {
-      const subtotal = getCartSubtotal();
-      const promoBox = document.getElementById("freeCardBox");
-      const selectEl = document.getElementById("freeCardSelect");
-      const previewEl = document.getElementById("freeCardPreview");
-
-      if (subtotal <= 200) {
-        promoBox.style.display = "none";
-        selectedFreeCardId = "";
-        return;
-      }
-
-      promoBox.style.display = "block";
-      const availableCards = getAvailableFreeCards();
-
-      if (availableCards.length === 0) {
-        selectEl.innerHTML = '<option value="">ขออภัย การ์ดแถมฟรีหมดสต็อกชั่วคราว</option>';
-        selectedFreeCardId = "";
-        previewEl.style.display = "none";
-        return;
-      }
-
-      if (!availableCards.some(c => c.id === selectedFreeCardId)) {
-        selectedFreeCardId = availableCards[0].id;
-      }
-
-      selectEl.innerHTML = availableCards.map(c => {
-        const rem = Number(c.stock) - (cart[c.id] || 0);
-        return `<option value="${c.id}" ${c.id === selectedFreeCardId ? "selected" : ""}>${c.name} (เหลือ ${rem} แผ่น)</option>`;
-      }).join("");
-
-      const chosen = availableCards.find(c => c.id === selectedFreeCardId);
-      if (chosen) {
-        previewEl.style.display = "flex";
-        const imgEl = document.getElementById("freeCardPreviewImg");
-        imgEl.onerror = function () { this.onerror = null; this.src = FALLBACK_IMG; };
-        imgEl.src = resolveImageUrl(chosen.image);
-        document.getElementById("freeCardPreviewName").textContent = chosen.name;
-      } else {
-        previewEl.style.display = "none";
-      }
-    }
-
-    function handleFreeCardChange() {
-      selectedFreeCardId = document.getElementById("freeCardSelect").value;
-      syncFreeCardPromotion();
-      updateSummaryBox();
-    }
-
-    function renderGroup(containerId, list) {
-      const el = document.getElementById(containerId);
-      if (!el) return;
-
+    function renderCategory(listId, cats, unitLabel) {
+      const el = document.getElementById(listId);
+      const list = products.filter((p) => cats.includes(String(p.category || "").toLowerCase()));
       if (!list.length) {
-        el.innerHTML = '<div class="hint">ไม่มีสินค้าในหมวดนี้</div>';
+        el.innerHTML = '<div style="font-size:13px;color:var(--muted);">ยังไม่มีรายการสินค้าในหมวดนี้</div>';
         return;
       }
 
-      const isPromoActive = getCartSubtotal() > 200;
-
-      el.innerHTML = list.map(p => {
-        const qty = cart[p.id] || 0;
-        const unit = getUnitLabel(p);
-        const imgSrc = resolveImageUrl(p.image);
-        const safeName = escapeHtmlAttr(p.name);
-        const reservedFree = (isPromoActive && p.category === "cards" && selectedFreeCardId === p.id) ? 1 : 0;
-        const maxBuyQty = Math.max(0, Number(p.stock) - reservedFree);
-
-        const disablePlus = qty >= maxBuyQty || p.stock <= 0;
-        const disableMinus = qty <= 0;
+      el.innerHTML = list.map((item) => {
+        const stockNum = Math.max(0, Number(item.stock || 0));
+        const qty = Math.min(stockNum, quantities[item.id] || 0);
+        quantities[item.id] = qty;
+        const imgSrc = normalizeDriveImageUrl(item.image);
+        const safeName = String(item.name || "").replace(/"/g, "&quot;");
+        const unitText = String(item.unit || "").trim() || unitLabel;
 
         return `
-          <div class="item-card">
-            <div class="item-left">
-              <div class="img-wrap" data-src="${escapeHtmlAttr(imgSrc)}" data-name="${safeName}" onclick="openLightbox(this.dataset.src, this.dataset.name)">
-                <img src="${escapeHtmlAttr(imgSrc)}" alt="${safeName}" class="item-img" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';this.parentElement.dataset.src='${FALLBACK_IMG}';" />
-                <span class="zoom-badge">🔍</span>
-              </div>
-              <div class="item-info">
-                <div class="item-name">${p.name}</div>
-                <div class="item-price">${Number(p.price).toLocaleString()} บาท</div>
-                <div class="item-stock">${p.stock > 0 ? `คงเหลือ ${p.stock} ${unit}` : "สินค้าหมด"}</div>
-              </div>
+          <div class="item-row">
+            <div class="thumb-wrap" onclick="openLightbox('${imgSrc}', '${safeName}')">
+              <img src="${imgSrc}" alt="${safeName}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';" />
+              <div class="zoom-badge">🔍</div>
             </div>
-            <div class="qty-box">
-              <button type="button" class="qty-btn" onclick="changeQty('${p.id}', -1)" ${disableMinus ? "disabled" : ""}>−</button>
-              <span class="qty-val">${qty}</span>
-              <button type="button" class="qty-btn" onclick="changeQty('${p.id}', 1)" ${disablePlus ? "disabled" : ""}>+</button>
+            <div class="item-info">
+              <div class="item-name">${item.name}</div>
+              <div class="item-price">${Number(item.price || 0).toLocaleString()} บาท</div>
+              <div class="item-stock">${stockNum > 0 ? `คงเหลือ ${stockNum} ${unitText}` : "หมดสต็อกชั่วคราว"}</div>
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" onclick="changeQty('${item.id}', -1)" ${qty <= 0 ? "disabled" : ""}>-</button>
+              <span class="qty-value">${qty}</span>
+              <button type="button" class="qty-btn" onclick="changeQty('${item.id}', 1)" ${qty >= stockNum || stockNum <= 0 ? "disabled" : ""}>+</button>
             </div>
           </div>
         `;
       }).join("");
     }
 
+    function renderSummary() {
+      const box = document.getElementById("orderSummaryBox");
+      const delivery = getDeliveryInfo();
+      const selected = products.filter((p) => (quantities[p.id] || 0) > 0);
+
+      if (!selected.length) {
+        box.innerHTML = `
+          <div style="color:var(--muted);">ยังไม่ได้เลือกรายการสินค้า</div>
+          <div class="summary-line" style="margin-top:8px;"><span>การรับสินค้า</span><span>${delivery.label}</span></div>
+          <div class="summary-total"><span>ยอดรวม</span><span>${delivery.fee.toLocaleString()} บาท</span></div>
+        `;
+        return;
+      }
+
+      let subtotal = 0;
+      const lines = selected.map((item) => {
+        const qty = quantities[item.id] || 0;
+        const lineTotal = qty * Number(item.price || 0);
+        subtotal += lineTotal;
+        return `<div class="summary-line"><span>${item.name} × ${qty}</span><span>${lineTotal.toLocaleString()} บาท</span></div>`;
+      }).join("");
+
+      const freeCard = subtotal >= 200
+        ? '<div style="color:#b83b74;font-weight:600;margin-top:6px;">🎁 ซื้อเกิน 200 บาท แถมการ์ดฟรี 1 ใบ</div>'
+        : "";
+
+      box.innerHTML = `
+        ${lines}
+        <div class="summary-line" style="margin-top:8px;padding-top:8px;border-top:1px dashed #e6daf9;"><span>การรับสินค้า</span><span>${delivery.label}</span></div>
+        <div class="summary-line"><span>ค่าส่ง</span><span>${delivery.shortFee}</span></div>
+        ${freeCard}
+        <div class="summary-total"><span>ยอดโอนรวม</span><span>${(subtotal + delivery.fee).toLocaleString()} บาท</span></div>
+      `;
+    }
+
     function renderAll() {
-      syncFreeCardPromotion();
-      renderGroup("flowersList", products.filter(p => p.category === "flowers"));
-      renderGroup("cardsList", products.filter(p => p.category === "cards"));
-      renderGroup("extrasList", products.filter(p => p.category !== "flowers" && p.category !== "cards"));
-      updateSummaryBox();
+      renderCategory("bouquetList", ["flowers", "flower", "bouquet"], "ช่อ");
+      renderCategory("cardList", ["cards", "card"], "แผ่น");
+      renderCategory("polaroidList", ["polaroid", "polaroids"], "ใบ");
+      renderCategory("bagList", ["bags", "bag"], "ใบ");
+      renderSummary();
     }
 
-    function changeQty(productId, delta) {
-      const prod = products.find(p => p.id === productId);
-      if (!prod) return;
-
-      const currentQty = cart[productId] || 0;
-      const nextQty = currentQty + delta;
-
-      if (nextQty <= 0) {
-        delete cart[productId];
-      } else if (nextQty <= prod.stock) {
-        cart[productId] = nextQty;
-      }
-      renderAll();
-    }
-
-    function toggleDiamondBox() {
-      const checked = document.getElementById("useDiamond").checked;
-      const wrap = document.getElementById("diamondInputWrap");
-      wrap.style.display = checked ? "block" : "none";
-      if (!checked) {
-        document.getElementById("diamondLetter").value = "";
-      }
-      updateSummaryBox();
-    }
-
-    function handleDiamondInput(inputEl) {
-      inputEl.value = inputEl.value.replace(/[^a-zA-Z]/g, "").toUpperCase().slice(0, 1);
-      updateSummaryBox();
-    }
-
-    function buildOrderSummaryText() {
-      const name = document.getElementById("custName").value.trim() || "-";
-      const phone = document.getElementById("custPhone").value.trim() || "-";
-      const rawIg = document.getElementById("custIg").value.trim() || "-";
-      const ig = rawIg === "-" ? "-" : (rawIg.startsWith("@") ? rawIg : "@" + rawIg);
-      const address = document.getElementById("custAddress").value.trim() || "-";
-      const note = document.getElementById("cardNote").value.trim() || "-";
-
-      const useDiamond = document.getElementById("useDiamond").checked;
-      const diamondLetter = useDiamond
-        ? (document.getElementById("diamondLetter").value.trim().toUpperCase() || "ไม่ได้ระบุ")
-        : "-";
-
-      const selectedItems = products
-        .filter(p => (cart[p.id] || 0) > 0)
-        .map(p => {
-          const qty = cart[p.id];
-          return {
-            id: p.id,
-            name: p.name,
-            qty: qty,
-            price: Number(p.price) || 0,
-            subtotal: qty * (Number(p.price) || 0),
-            isFree: false
-          };
-        });
-
-      const totalAmount = selectedItems.reduce((sum, item) => sum + item.subtotal, 0);
-
-      let freeCardItem = null;
-      if (totalAmount > 200 && selectedFreeCardId) {
-        const cardProd = products.find(p => p.id === selectedFreeCardId);
-        if (cardProd && (Number(cardProd.stock) - (cart[cardProd.id] || 0)) >= 1) {
-          freeCardItem = {
-            id: cardProd.id,
-            name: cardProd.name,
-            qty: 1,
-            price: 0,
-            subtotal: 0,
-            isFree: true
-          };
-        }
-      }
-
-      const allItemsForStock = freeCardItem ? [...selectedItems, freeCardItem] : [...selectedItems];
-
-      const displayLines = selectedItems.map(i => `- ${i.name} x${i.qty} (${i.subtotal.toLocaleString()} บาท)`);
-      if (freeCardItem) {
-        displayLines.push(`- 🎁 [แถมฟรี โปรเกิน 200 บ.] ${freeCardItem.name} x1 (0 บาท)`);
-      }
-
-      const itemsLines = displayLines.length > 0 ? displayLines.join("\n") : "- ยังไม่ได้เลือกสินค้า";
-
-      const text = [
-        "🌸 ออเดอร์ร้าน Maison de Ingtha 🌸",
-        `ผู้สั่ง: ${name}`,
-        `เบอร์โทร: ${phone}`,
-        `IG ผู้สั่ง: ${ig}`,
-        `ที่อยู่จัดส่ง / วันเวลารับ: ${address}`,
-        "",
-        "รายการที่เลือก:",
-        itemsLines,
-        "",
-        `ตัวอักษรเพชร (A-Z): ${diamondLetter}`,
-        `หมายเหตุเพิ่มเติม: ${note}`,
-        `ยอดที่ต้องโอน: ${totalAmount.toLocaleString()} บาท`,
-        "",
-        "*อย่าลืม คัดลอกและส่งคำสั่งซื้อใน IG (@imingthaj) พร้อมสลิปและรูปโพลารอยด์เพื่อยืนยันOrderด้วยนะค๊าา หรือโทร 0953848049*"
-      ].join("\n");
-
-      return {
-        text,
-        totalAmount,
-        selectedItems,
-        allItemsForStock,
-        freeCardItem,
-        name,
-        phone,
-        ig,
-        address,
-        diamondLetter,
-        note
-      };
-    }
-
-    function updateSummaryBox() {
-      const { totalAmount, selectedItems, freeCardItem } = buildOrderSummaryText();
-      const lines = selectedItems.map(i => `${i.name} x${i.qty} = ${i.subtotal.toLocaleString()} บาท`);
-      if (freeCardItem) {
-        lines.push(`🎁 แถมฟรี: ${freeCardItem.name} x1 = 0 บาท`);
-      }
-
-      document.getElementById("orderSummaryText").textContent = lines.length > 0
-        ? lines.join("\n")
-        : "ยังไม่ได้เลือกสินค้า";
-      document.getElementById("totalAmountText").textContent = `${totalAmount.toLocaleString()} บาท`;
-    }
-
-    async function copyTextToClipboard(text) {
-      try {
-        await navigator.clipboard.writeText(text);
-        return true;
-      } catch {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        return true;
-      }
-    }
-
-    function copyAccountNumber() {
-      copyTextToClipboard("429-0-58118-7");
-      alert("คัดลอกเลขบัญชี 429-0-58118-7 แล้วครับ");
-    }
-
-    function applyFetchedProducts(res) {
+    function fetchProductsFromSheet() {
       const statusEl = document.getElementById("syncStatus");
-      if (res && res.status === "ok" && Array.isArray(res.products) && res.products.length > 0) {
-        products = res.products.map(p => ({
-          ...p,
-          price: Number(p.price) || 0,
-          stock: Number(p.stock) || 0
-        }));
-        Object.keys(cart).forEach(id => {
-          const found = products.find(p => p.id === id);
-          if (!found || found.stock <= 0) delete cart[id];
-          else if (cart[id] > found.stock) cart[id] = found.stock;
+      fetch(APPS_SCRIPT_WEB_APP_URL + "?action=getProducts&t=" + Date.now())
+        .then((r) => r.json())
+        .then((data) => {
+          const list = Array.isArray(data) ? data : (data && data.products) || [];
+          products = list;
+          renderAll();
+          statusEl.textContent = list.length ? "ซิงค์สต็อกล่าสุดจาก Google Sheets แล้ว" : "ไม่พบรายการสินค้าในชีต Stock";
+        })
+        .catch((err) => {
+          statusEl.textContent = "โหลดสต็อกไม่สำเร็จ: " + (err && err.message ? err.message : "Failed to fetch");
         });
-        renderAll();
-        statusEl.textContent = "ซิงค์สต็อกล่าสุดจาก Google Sheets แล้ว";
-      } else {
-        statusEl.textContent = (res && res.message) || "ใช้ข้อมูลสต็อกเริ่มต้น";
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById("lightboxImg").src = src || FALLBACK_IMG;
+      document.getElementById("lightboxCaption").textContent = caption || "";
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox(e) {
+      if (!e || e.target.id === "lightbox" || e.target.classList.contains("lightbox-close")) {
+        document.getElementById("lightbox").classList.remove("open");
       }
     }
 
-    async function fetchProductsFromSheet() {
-      const statusEl = document.getElementById("syncStatus");
-
-      if (window.google && google.script && google.script.run) {
-        google.script.run
-          .withSuccessHandler(applyFetchedProducts)
-          .withFailureHandler(err => {
-            statusEl.textContent = "โหลดสต็อกไม่สำเร็จ: " + (err && err.message ? err.message : "");
-          })
-          .getProductsData();
-        return;
-      }
-
-      if (!hasValidWebAppUrl()) {
-        statusEl.textContent = "ยังไม่ได้ใส่ลิงก์ Web App ใน APPS_SCRIPT_WEB_APP_URL (กำลังแสดงสต็อกตัวอย่าง)";
-        return;
-      }
-
-      try {
-        const sep = APPS_SCRIPT_WEB_APP_URL.indexOf("?") === -1 ? "?" : "&";
-        const resp = await fetch(`${APPS_SCRIPT_WEB_APP_URL}${sep}action=getProducts&_t=${Date.now()}`);
-        const data = await resp.json();
-        applyFetchedProducts(data);
-      } catch (err) {
-        statusEl.textContent = "โหลดสต็อกไม่สำเร็จ: " + (err && err.message ? err.message : "ตรวจสอบการ Deploy เป็น Anyone");
-      }
+    function downloadQrImage() {
+      const a = document.createElement("a");
+      a.href = QR_DIRECT_IMG_URL;
+      a.download = "maison-de-ingtha-qr.jpg";
+      a.target = "_blank";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
     }
 
-    function openIgSafely() {
-      const win = window.open(SHOP_IG_URL, "_blank", "noopener,noreferrer");
-      if (!win) {
-        const a = document.getElementById("igDirectLink");
-        if (a) a.click();
-      }
+    function setStatusMessage(type, text) {
+      const el = document.getElementById("statusMsg");
+      el.className = "status-msg " + type;
+      el.textContent = text;
     }
 
     function submitAndSendInstagram() {
-      if (isSubmitting) return;
-      const order = buildOrderSummaryText();
+      const customerName = document.getElementById("customerName").value.trim();
+      const customerIg = document.getElementById("customerIg").value.trim();
+      const customerPhone = document.getElementById("customerPhone").value.trim();
+      const customerAddress = document.getElementById("customerAddress").value.trim();
+      const customerNote = document.getElementById("customerNote").value.trim();
+      const delivery = getDeliveryInfo();
+      const btn = document.getElementById("submitOrderBtn");
 
-      if (order.selectedItems.length === 0) {
-        alert("กรุณาเลือกสินค้าก่อนส่งออเดอร์ครับ");
+      const selectedItems = products
+        .filter((p) => (quantities[p.id] || 0) > 0)
+        .map((p) => ({
+          id: p.id,
+          name: p.name,
+          category: p.category,
+          price: Number(p.price || 0),
+          qty: Number(quantities[p.id] || 0),
+          subtotal: Number(quantities[p.id] || 0) * Number(p.price || 0)
+        }));
+
+      if (!selectedItems.length) {
+        setStatusMessage("err", "กรุณาเลือกรายการสินค้าก่อนครับ");
         return;
       }
-      if (document.getElementById("useDiamond").checked && !/^[A-Z]$/.test(order.diamondLetter)) {
-        alert("กรุณาพิมพ์ตัวอักษรเพชรภาษาอังกฤษ A–Z 1 ตัวอักษรครับ");
+      if (!customerName && !customerIg) {
+        setStatusMessage("err", "กรุณากรอกชื่อผู้สั่งหรือชื่อ IG ก่อนครับ");
         return;
       }
 
-      const btn = document.getElementById("submitBtn");
-      isSubmitting = true;
+      const itemsTotal = selectedItems.reduce((s, it) => s + it.subtotal, 0);
+      const grandTotal = itemsTotal + delivery.fee;
+      const itemsText = selectedItems.map((it) => `- ${it.name} × ${it.qty} (${it.subtotal.toLocaleString()} บาท)`).join("\n");
+
+      const orderSummaryText =
+        `🌸 ออเดอร์ Maison de Ingtha\n` +
+        (customerName ? `ชื่อ: ${customerName}\n` : "") +
+        (customerIg ? `IG: ${customerIg}\n` : "") +
+        (customerPhone ? `เบอร์โทร: ${customerPhone}\n` : "") +
+        `การรับสินค้า: ${delivery.label}\n` +
+        (customerAddress ? `ที่อยู่จัดส่ง: ${customerAddress}\n` : "") +
+        `รายการสินค้า:\n${itemsText}\n` +
+        `ค่าส่ง: ${delivery.shortFee}\n` +
+        `ยอดโอนรวม: ${grandTotal.toLocaleString()} บาท` +
+        (customerNote ? `\nหมายเหตุ/การ์ด: ${customerNote}` : "");
+
       btn.disabled = true;
-      btn.textContent = "กำลังตัดสต็อกและบันทึกออเดอร์...";
+      setStatusMessage("ok", "กำลังบันทึกออเดอร์...");
 
-      const payloadData = {
-        customerName: order.name,
-        customerPhone: order.phone,
-        customerIg: order.ig,
-        address: order.address,
-        items: order.allItemsForStock,
-        diamondLetter: order.diamondLetter,
-        cardNote: order.note,
-        totalAmount: order.totalAmount
-      };
-
-      const onSuccessOrder = async () => {
-        order.allItemsForStock.forEach(item => {
-          const prod = products.find(p => p.id === item.id);
-          if (prod) prod.stock = Math.max(0, prod.stock - item.qty);
-        });
-        cart = {};
-        selectedFreeCardId = "";
-        renderAll();
-
-        await copyTextToClipboard(order.text);
-        isSubmitting = false;
-        btn.disabled = false;
-        btn.textContent = "กด Copy Order และ ส่งทาง Instagram";
-        openIgSafely();
-        alert("ตัดสต็อกและคัดลอกสรุปออเดอร์แล้ว! อย่าลืม คัดลอกและส่งคำสั่งซื้อใน IG เพื่อยืนยันOrderด้วยนะค๊าา หรือโทร Call 0953848049 ได้เลยครับ");
-      };
-
-      const onErrorOrder = msg => {
-        isSubmitting = false;
-        btn.disabled = false;
-        btn.textContent = "กด Copy Order และ ส่งทาง Instagram";
-        alert(msg || "ไม่สามารถตัดสต็อกได้ กรุณาลองใหม่อีกครั้ง");
-        fetchProductsFromSheet();
-      };
-
-      if (window.google && google.script && google.script.run) {
-        google.script.run
-          .withSuccessHandler(res => {
-            if (!res || res.status !== "ok") {
-              onErrorOrder(res && res.message);
-              return;
-            }
-            onSuccessOrder();
-          })
-          .withFailureHandler(err => onErrorOrder("เกิดข้อผิดพลาด: " + (err && err.message ? err.message : "ลองใหม่อีกครั้ง")))
-          .submitOrderData(payloadData);
-        return;
-      }
-
-      if (!hasValidWebAppUrl()) {
-        onErrorOrder("ยังไม่ได้ตั้งค่าลิงก์ APPS_SCRIPT_WEB_APP_URL ในไฟล์ index.html ครับ");
-        return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(orderSummaryText).catch(() => {});
       }
 
       fetch(APPS_SCRIPT_WEB_APP_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "submitOrder", payload: payloadData })
+        body: JSON.stringify({
+          action: "submitOrder",
+          payload: {
+            customerName: customerName || "-",
+            customerIg: customerIg || "-",
+            customerPhone: customerPhone || "-",
+            address: customerAddress || "-",
+            cardNote: customerNote || "-",
+            deliveryMethod: delivery.label,
+            shippingFee: delivery.fee,
+            items: selectedItems,
+            itemsTotal,
+            totalAmount: grandTotal,
+            orderText: orderSummaryText
+          }
+        })
       })
-        .then(resp => resp.json())
-        .then(res => {
+        .then((r) => r.json())
+        .then((res) => {
+          btn.disabled = false;
           if (!res || res.status !== "ok") {
-            onErrorOrder(res && res.message);
+            setStatusMessage("err", "บันทึกไม่สำเร็จ: " + ((res && res.message) || "ลองใหม่อีกครั้ง"));
             return;
           }
-          onSuccessOrder();
+          Object.keys(quantities).forEach((k) => { quantities[k] = 0; });
+          fetchProductsFromSheet();
+          renderAll();
+          setStatusMessage("ok", "คัดลอกออเดอร์แล้ว กำลังเปิด Instagram...");
+          window.open(SHOP_IG_URL, "_blank", "noopener,noreferrer");
         })
-        .catch(err => onErrorOrder("เกิดข้อผิดพลาดในการเชื่อมต่อ Google Sheets: " + (err && err.message ? err.message : "")));
+        .catch((err) => {
+          btn.disabled = false;
+          setStatusMessage("err", "เชื่อมต่อไม่สำเร็จ: " + (err && err.message ? err.message : ""));
+        });
     }
 
-    renderAll();
+    togglePickupSelect();
     fetchProductsFromSheet();
   </script>
 </body>
