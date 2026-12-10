@@ -190,6 +190,13 @@
 
     .qr-box img { max-width: 190px; width: 100%; border-radius: 12px; display: block; margin: 0 auto 10px; }
 
+    .promptpay-info {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
     .btn-row { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
 
     .btn {
@@ -276,8 +283,8 @@
       <h2 class="section-title">📝 ข้อมูลผู้สั่งและการรับสินค้า</h2>
 
       <div class="field-group">
-        <label for="customerName">ชื่อผู้สั่ง</label>
-        <input id="customerName" class="field-input" type="text" placeholder="เช่น คุณอิง" />
+        <label for="customerName">ผู้ส่ง / ชื่อผู้สั่ง</label>
+        <input id="customerName" class="field-input" type="text" placeholder="เช่น เทียน เทียน" />
       </div>
 
       <div class="field-group">
@@ -319,8 +326,8 @@
       </div>
 
       <div class="field-group">
-        <label for="customerAddress">ที่อยู่จัดส่ง (กรณีจัดส่งพัสดุ / ส่งแมส)</label>
-        <input id="customerAddress" class="field-input" type="text" placeholder="ระบุที่อยู่จัดส่ง (ถ้าเลือกนัดรับเว้นว่างได้)" />
+        <label for="customerAddress">ที่อยู่จัดส่ง</label>
+        <input id="customerAddress" class="field-input" type="text" placeholder="กรอกที่อยู่จัดส่ง" />
       </div>
 
       <div class="field-group">
@@ -331,7 +338,8 @@
       <div id="orderSummaryBox" class="summary-box"></div>
 
       <div class="qr-box">
-        <img id="qrImage" src="https://lh3.googleusercontent.com/d/1sVbQ9aEsbciLZASQvKh22N2DapVsHPki" alt="QR Code สำหรับโอนเงิน" />
+        <img id="qrImage" src="https://lh3.googleusercontent.com/d/1sVbQ9aEsbciLZASQvKh22N2DapVShPki" alt="QR Code สำหรับโอนเงิน" />
+        <div class="promptpay-info">PromptPay: 0953848049</div>
         <button type="button" class="btn btn-secondary" onclick="downloadQrImage()">💾 บันทึกรูป QR</button>
       </div>
 
@@ -355,7 +363,8 @@
   <script>
     const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxhrMmIsmsmk64mHOZXwKktpJ21Ft9d8qYv6ipY3ssx7rBY03oNZesuc7T7z2CVgDmB3g/exec";
     const SHOP_IG_URL = "https://www.instagram.com/imingthaj/";
-    const QR_DIRECT_IMG_URL = "https://lh3.googleusercontent.com/d/1sVbQ9aEsbciLZASQvKh22N2DapVsHPki";
+    const QR_SHARE_URL = "https://drive.google.com/file/d/1sVbQ9aEsbciLZASQvKh22N2DapVShPki/view?usp=drivesdk";
+    const PROMPTPAY_NUMBER = "0953848049";
 
     const FALLBACK_IMG =
       "data:image/svg+xml;charset=UTF-8," +
@@ -375,6 +384,8 @@
       if (idMatch && idMatch[1]) return "https://lh3.googleusercontent.com/d/" + idMatch[1];
       return clean;
     }
+
+    const QR_DIRECT_IMG_URL = normalizeDriveImageUrl(QR_SHARE_URL);
 
     function togglePickupSelect() {
       const type = document.getElementById("deliveryType").value;
@@ -549,7 +560,7 @@
         return;
       }
       if (!customerName && !customerIg) {
-        setStatusMessage("err", "กรุณากรอกชื่อผู้สั่งหรือชื่อ IG ก่อนครับ");
+        setStatusMessage("err", "กรุณากรอกผู้ส่งหรือชื่อ IG ก่อนครับ");
         return;
       }
 
@@ -559,14 +570,15 @@
 
       const orderSummaryText =
         `🌸 ออเดอร์ Maison de Ingtha\n` +
-        (customerName ? `ชื่อ: ${customerName}\n` : "") +
+        (customerName ? `ผู้ส่ง: ${customerName}\n` : "") +
         (customerIg ? `IG: ${customerIg}\n` : "") +
         (customerPhone ? `เบอร์โทร: ${customerPhone}\n` : "") +
         `การรับสินค้า: ${delivery.label}\n` +
         (customerAddress ? `ที่อยู่จัดส่ง: ${customerAddress}\n` : "") +
         `รายการสินค้า:\n${itemsText}\n` +
         `ค่าส่ง: ${delivery.shortFee}\n` +
-        `ยอดโอนรวม: ${grandTotal.toLocaleString()} บาท` +
+        `ยอดโอนรวม: ${grandTotal.toLocaleString()} บาท\n` +
+        `PromptPay: ${PROMPTPAY_NUMBER}` +
         (customerNote ? `\nหมายเหตุ/การ์ด: ${customerNote}` : "");
 
       btn.disabled = true;
@@ -615,6 +627,7 @@
         });
     }
 
+    document.getElementById("qrImage").src = QR_DIRECT_IMG_URL;
     togglePickupSelect();
     fetchProductsFromSheet();
   </script>
